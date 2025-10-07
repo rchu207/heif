@@ -418,14 +418,12 @@ std::uint32_t Track::getReferenceCount() const
 
 const std::pair<const HEIF::FourCC, const Track*> Track::getReference(std::uint32_t aIndex) const
 {
-    std::uint32_t cnt = 0;
     for (auto t : mRefs)
     {
         if (aIndex < t.second.size())
         {
             return std::pair<const HEIF::FourCC, const Track*>(t.first, t.second[aIndex]);
         }
-        cnt += static_cast<std::uint32_t>(t.second.size());
         aIndex -= static_cast<std::uint32_t>(t.second.size());
     }
     return std::pair<const HEIF::FourCC, const Track*>("", nullptr);
@@ -433,14 +431,12 @@ const std::pair<const HEIF::FourCC, const Track*> Track::getReference(std::uint3
 
 const std::pair<const HEIF::FourCC, Track*> Track::getReference(std::uint32_t aIndex)
 {
-    std::uint32_t cnt = 0;
     for (auto t : mRefs)
     {
         if (aIndex < t.second.size())
         {
             return std::pair<const HEIF::FourCC, Track*>(t.first, t.second[aIndex]);
         }
-        cnt += static_cast<std::uint32_t>(t.second.size());
         aIndex -= static_cast<std::uint32_t>(t.second.size());
     }
     return std::pair<const HEIF::FourCC, Track*>("", nullptr);
